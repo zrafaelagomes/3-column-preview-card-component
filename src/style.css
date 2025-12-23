@@ -1,0 +1,110 @@
+/* ====== FONTES E CORES ====== */
+:root {
+  /* Definição de variáveis CSS (fácil de manter e alterar depois) */
+  --bright-orange: hsl(31, 77%, 52%);       /* Cor de fundo dos Sedans */
+  --dark-cyan: hsl(184, 100%, 22%);         /* Cor de fundo dos SUVs */
+  --very-dark-cyan: hsl(179, 100%, 13%);    /* Cor de fundo dos Luxury */
+  --transparent-white: hsla(0, 0%, 100%, 0.75); /* Branco semitransparente para textos */
+  --very-light-gray: hsl(0, 0%, 95%);       /* Fundo da página */
+  --font-heading: "Big Shoulders Display", sans-serif; /* Fonte dos títulos */
+  --font-body: "Lexend Deca", sans-serif;   /* Fonte do corpo do texto */
+}
+
+/* ====== BODY ====== */
+body {
+  font-family: var(--font-body);          /* Define a fonte base do site */
+  background-color: var(--very-light-gray); /* Fundo geral da página */
+  min-height: 100vh;                      /* Garante que o body ocupe a tela inteira */
+  display: flex;                          /* Ativa o flexbox */
+  justify-content: center;                /* Centraliza horizontalmente */
+  align-items: center;                    /* Centraliza verticalmente */
+  padding: 2rem;                          /* Adiciona espaçamento nas bordas da tela */
+}
+
+/* ====== CARD CONTAINER ====== */
+.card {
+  display: flex;                          /* Coloca as colunas lado a lado */
+  border-radius: 10px;                    /* Arredonda os cantos do container */
+  overflow: hidden;                       /* Garante que nada ultrapasse os cantos arredondados */
+  max-width: 920px;                       /* Limita a largura máxima do card */
+  color: white;                           /* Cor padrão do texto dentro do card */
+}
+
+/* ====== CADA COLUNA ====== */
+.coluna {
+  padding: 3rem;                          /* Espaçamento interno em todas as direções */
+  display: flex;                          /* Flexbox dentro da coluna */
+  flex-direction: column;                 /* Organiza os elementos em coluna (de cima pra baixo) */
+  justify-content: space-between;         /* Distribui conteúdo deixando espaço entre eles */
+}
+
+/* Ícones dentro das colunas */
+.coluna img {
+  width: 60px;                            /* Define o tamanho dos ícones */
+  margin-bottom: 2rem;                    /* Espaço abaixo do ícone */
+}
+
+/* Títulos */
+.coluna h1 {
+  font-family: var(--font-heading);       /* Fonte específica para títulos */
+  font-size: 2.5rem;                      /* Tamanho grande e marcante */
+  margin-bottom: 1.5rem;                  /* Espaço entre título e o parágrafo */
+}
+
+/* Textos */
+.coluna p {
+  font-size: 15px;                        /* Tamanho do texto */
+  line-height: 1.7;                       /* Altura da linha para melhorar a leitura */
+  color: var(--transparent-white);        /* Cor clara com transparência */
+  margin-bottom: 3rem;                    /* Espaço antes do botão */
+}
+
+/* ====== BOTÕES ====== */
+.button {
+  background-color: var(--very-light-gray);
+  border: 2px solid transparent;
+  border-radius: 25px;
+
+  /* 🔧 AJUSTE DE TAMANHO NO PC */
+  padding: 0.6rem 1.5rem;   /* Diminuímos o espaço interno (altura e largura) */
+  font-size: 0.85rem;       /* Reduz o tamanho da fonte */
+  min-width: 110px;         /* Define uma largura mínima (opcional, só pra manter proporção) */
+  font-family: var(--font-body);
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  align-self: flex-start;
+}
+
+/* Cores do texto do botão variam conforme a seção */
+.sedans .button {
+  color: var(--bright-orange);
+}
+
+.suvs .button {
+  color: var(--dark-cyan);
+}
+
+.luxury .button {
+  color: var(--very-dark-cyan);
+}
+
+/* Efeito ao passar o mouse */
+.button:hover {
+  background-color: transparent;            /* Remove o fundo */
+  color: white;                             /* Torna o texto branco */
+  border-color: white;                      /* Mostra uma borda branca */
+}
+
+/* ====== CORES DE FUNDO DE CADA COLUNA ====== */
+.sedans {
+  background-color: var(--bright-orange);
+}
+
+.suvs {
+  background-color: var(--dark-cyan);
+}
+
+.luxury {
+  background-color: var(--very-dark-cyan);
+}

@@ -1,0 +1,18 @@
+@media (max-width: 768px) {
+  .card {
+    flex-direction: column;  /* Empilha as colunas */
+    border-radius: 10px;
+    margin: 2rem 0;
+  }
+
+  .coluna {
+    text-align: left;        /* Mantém o texto alinhado à esquerda */
+    padding: 2.5rem;         /* Um pouco menos de padding no mobile */
+  }
+
+  /* 🔧 AJUSTE DO BOTÃO NO MOBILE */
+  .button {
+    width: auto;             /* ✅ Evita que o botão ocupe toda a linha */
+    align-self: flex-start;  /* ✅ Garante que fique alinhado à esquerda */
+  }
+}
